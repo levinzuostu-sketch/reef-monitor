@@ -32,12 +32,14 @@ Newest entry at the top. Write down failures too. `[__]` = still to fill in.
 - The air pump started almost at once. Its stated run time is 90 h, which I have not tested.
 - Bark rang loudly even in silent mode.
 - ESP32: the first build and flash took about 10 minutes. It connected to my home Wi-Fi at 20:58 with a signal of -61 dB.
-- ESP32 web page opens in the browser: [yes / no]
-- Runs from a phone charger without the Mac: [yes / no]
-- Wireless update: [yes / no]
+- ESP32 web page opens on both my Mac and my phone.
+- Runs from a phone charger without the Mac: yes.
+- Added the Wi-Fi at the tank as a second network. Not tested there yet.
+- Wireless update: worked. The board reports the new build (compiled 21:13:39), signal about -50 dB.
 
 **Problems:**
 - ESP32 setup: my exact board is not in the ESPHome list, so I used "Generic ESP32 Board". ESPHome also warned that my Mac had only 12.3 GB of free disk space. The build still finished.
+- The first wireless update failed five times with "No route to host", although the web page opened in the browser. The cause was a Mac setting: ESPHome was not allowed to use the local network. After I allowed it, the update worked.
 - The power strip and adapters next to the tank are crowded and the cables hang down to the floor. I will sort this out before adding the thermostat plug.
 - The auto top-off has now failed me twice: left unplugged in week 11, broken in week 18. My first plan treated this as a low risk.
 - The sump level is off after two days of topping up by hand, so I will mark the normal and pump-off levels in a few days.

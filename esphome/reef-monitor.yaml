@@ -1,0 +1,36 @@
+# reef-monitor v0.1: board and Wi-Fi only, no sensors yet.
+# All passwords and keys come from secrets.yaml, which is not uploaded.
+
+esphome:
+  name: reef-monitor
+  friendly_name: reef-monitor
+
+esp32:
+  variant: esp32
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  reboot_timeout: 0s
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+
+wifi:
+  networks:
+    - ssid: !secret wifi_ssid
+      password: !secret wifi_password
+    - ssid: !secret wifi_ssid_tank
+      password: !secret wifi_password_tank
+  ap:
+    ssid: reef-monitor Fallback Hotspot
+    password: !secret ap_password
+
+captive_portal:
+
+web_server:
+  port: 80
